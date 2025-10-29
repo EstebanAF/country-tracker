@@ -1,9 +1,20 @@
 import { Text, TouchableOpacity, View } from 'react-native'
 import Screen from '../../components/Screen'
 import { useSettings } from '../../components/SettingsContext'
+import { useAuth } from '../../components/AuthContext'
+import { ensureLocationPermissionsAsync } from '../../constants/location'
+import { router } from 'expo-router'
 
 export default function Settings() {
-  const { mapShape, setMapShape, showFlags, setShowFlags } = useSettings()
+  const {
+    mapShape,
+    setMapShape,
+    showFlags,
+    setShowFlags,
+    backgroundTracking,
+    setBackgroundTracking
+  } = useSettings()
+  const { isAuthenticated, logout } = useAuth()
 
   const isCircle = mapShape === 'circle'
 
@@ -43,6 +54,49 @@ export default function Settings() {
             </Text>
           </TouchableOpacity>
         </View>
+
+        <View>
+          <Text className="text-lg font-semibold mb-2">Background tracking</Text>
+          <TouchableOpacity
+            disabled={!isAuthenticated}
+            className={`px-4 py-2 rounded-lg ${backgroundTracking ? 'bg-blue-600' : 'bg-gray-200'} ${
+              !isAuthenticated ? 'opacity-50' : ''
+            }`}
+            onPress={() => setBackgroundTracking(!backgroundTracking)}>
+            <Text
+              className={
+                backgroundTracking ? 'text-white font-semibold' : 'text-black font-semibold'
+              }>
+              {backgroundTracking ? 'Disable daily tracking' : 'Enable daily tracking'}
+            </Text>
+          </TouchableOpacity>
+          {!isAuthenticated && (
+            <Text className="text-xs text-gray-600 mt-1">Login required to enable tracking.</Text>
+          )}
+        </View>
+
+        <View>
+          <Text className="text-lg font-semibold mb-2">Permissions</Text>
+          <TouchableOpacity
+            className="px-4 py-2 rounded-lg bg-blue-600"
+            onPress={() => ensureLocationPermissionsAsync().catch(() => {})}>
+            <Text className="text-white font-semibold">Ensure location permissions</Text>
+          </TouchableOpacity>
+        </View>
+
+        {isAuthenticated && (
+          <View>
+            <Text className="text-lg font-semibold mb-2">Session</Text>
+            <TouchableOpacity
+              className="px-4 py-2 rounded-lg bg-gray-200"
+              onPress={async () => {
+                await logout()
+                router.replace('/(auth)/login')
+              }}>
+              <Text className="font-semibold text-center">Logout</Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     </Screen>
   )

@@ -9,7 +9,16 @@
     "experiments": {
       "tsconfigPaths": true
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "isAndroidBackgroundLocationEnabled": true,
+          "locationAlwaysAndWhenInUsePermission": "Allow country-tracker to access your location"
+        }
+      ]
+    ],
     "scheme": "country-tracker",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,14 +28,46 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "We use your location to infer the country you visited today.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "We periodically check your location in the background to save visited countries.",
+        "UIBackgroundModes": [
+          "location",
+          "processing",
+          "location",
+          "processing"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.estebanaf.countrytracker"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ],
+      "userInterfaceStyle": "light"
+    },
+    "extra": {
+      "API_BASE_URL": "http://localhost:3000",
+      "router": {},
+      "eas": {
+        "projectId": "0d061c07-71ad-41e2-a1b1-726879ed24c6"
       }
     }
   }
