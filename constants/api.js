@@ -33,4 +33,3 @@ export const api = {
     }),
   getCountries: ({ token, user_id }) => apiRequest(`/countries/${user_id}`, { token })
 }
-

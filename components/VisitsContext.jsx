@@ -81,4 +81,3 @@ export function useVisits() {
   if (!ctx) throw new Error('useVisits must be used within VisitsProvider')
   return ctx
 }
-
