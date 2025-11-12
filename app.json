@@ -24,7 +24,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -42,13 +42,17 @@
           "location",
           "processing"
         ],
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "BGTaskSchedulerPermittedIdentifiers": [
+          "com.estebanaf.countrytracker"
+        ]
       },
-      "bundleIdentifier": "com.estebanaf.countrytracker"
+      "bundleIdentifier": "com.estebanaf.countrytracker",
+      "appleTeamId": "VS97G4QRJF"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#ffffff"
       },
       "permissions": [
@@ -61,7 +65,8 @@
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_LOCATION"
       ],
-      "userInterfaceStyle": "light"
+      "userInterfaceStyle": "light",
+      "package": "com.estebanaf.countrytracker"
     },
     "extra": {
       "API_BASE_URL": "http://localhost:3000",
