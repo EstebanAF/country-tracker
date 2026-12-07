@@ -2,6 +2,8 @@
 
 A React Native (Expo) app that keeps track of the countries you visit. Once a day a background task reads your location, works out which country you are in and saves the visit to a REST API. Your visited countries show up on an interactive map, with a progress bar towards "all the flags".
 
+> I built this project to learn the native side of React Native: background tasks, location permissions on iOS and Android, maps and secure storage. It is a learning project, not a production app; see [Next steps](#next-steps) for what I would change before shipping it.
+
 ## Features
 
 - **Daily background check-in**: an `expo-background-fetch` task runs about once a day (it survives app restarts and starts on boot), reads the device location and records the visit for the signed-in user.
